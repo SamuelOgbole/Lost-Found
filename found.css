@@ -1,0 +1,427 @@
+/* ---- styles1.css: navbar (mobile/tablet/desktop) + footer (copied from style.css) ---- */
+
+/* Custom Properties/Variables */
+:root {
+		--color-primary-green: #4CAF50;
+		--color-light-green: #E8F5E9;
+		--color-lost-red: #56a54c;
+		--color-found-green: #44ac49;
+		--color-text-dark: #333;
+		--color-text-light: #555;
+		--color-background-fade-start: #FFEEFF;
+		--color-background-fade-end: #E0F7E0;
+		--font-heading: 'Arial', sans-serif;
+		--font-body: 'Helvetica', sans-serif;
+        --header-height: 70px; /* fixed header height used for offsets */
+}
+
+/* Base reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+	font-family: var(--font-body);
+	color: var(--color-text-dark);
+	line-height: 1.6;
+	min-height: 100vh;
+	background: linear-gradient(to right, var(--color-background-fade-start), var(--color-background-fade-end));
+}
+
+/* Header & navigation */
+.header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 15px 20px;
+	background-color: white;
+	box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+	position: fixed;
+	top: 0; left: 0; right: 0; z-index: 1000;
+}
+
+.container { padding-top: 70px; }
+
+.logo { display:flex; align-items:center; }
+.logo img { width: 30px; margin-right: 10px; }
+.logo h1 { font-size: 1.2em; color: var(--color-primary-green); }
+
+.nav-desktop { display: none; }
+
+/* Hamburger button */
+.menu-toggle { border: none; background: transparent; cursor: pointer; padding: 10px; }
+.bar { display:block; width:25px; height:3px; background-color:var(--color-text-dark); margin:5px 0; transition: transform 0.25s ease, opacity 0.2s ease, background-color 0.25s ease; }
+.menu-toggle.open .bar:nth-child(1){ transform: translateY(8px) rotate(45deg); }
+.menu-toggle.open .bar:nth-child(2){ opacity:0; }
+.menu-toggle.open .bar:nth-child(3){ transform: translateY(-8px) rotate(-45deg); }
+
+/* Mobile navigation panel */
+.nav-mobile {
+	display: none;
+	flex-direction: column;
+	background-color: rgba(255,255,255,0.80);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	position: fixed; top:70px; left:0; right:0; width:100%; z-index:999;
+	box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+	max-height: calc(100vh - 70px);
+	overflow-y: auto;
+}
+.nav-mobile a { padding: 15px 20px; text-decoration: none; color: var(--color-text-dark); text-align:center; border-bottom:1px solid #eee; }
+.nav-mobile a:last-child{ border-bottom:none; }
+.nav-mobile.active{ display:flex; }
+
+/* Active link styling for mobile and desktop to match index.html */
+.nav-mobile a.active,
+.nav-mobile a:active {
+    background-color: rgba(76, 175, 80, 0.06);
+    color: var(--color-primary-green);
+    font-weight: 600;
+}
+
+.btn-sign-out { border:1px solid var(--color-primary-green); padding:5px 15px !important; border-radius:5px; color:var(--color-primary-green) !important; margin-left:10px; }
+
+/* Mobile: full-screen dropdown under header */
+@media (max-width: 767px) {
+	.nav-mobile { top:70px; left:0; right:0; height: calc(100vh - 70px); max-height: none; overflow-y:auto; }
+    /* Make 'Sign in' appear like other nav links on mobile (remove button styling) */
+    .nav-mobile a.btn-sign-out {
+        border: none !important;
+        color: var(--color-text-dark) !important;
+        background: transparent !important;
+        padding: 15px 20px !important;
+        text-align: center;
+        margin-left: 0 !important;
+    }
+}
+
+/* Desktop & Tablet */
+@media (min-width: 768px) {
+	.menu-toggle, .nav-mobile { display: none; }
+    .nav-desktop { display:flex; align-items:center; gap:20px; }
+    .nav-desktop a { text-decoration:none; color:var(--color-text-dark); padding:8px 10px; transition: color 0.3s; }
+    .nav-desktop a.active, .nav-desktop a:hover { color:var(--color-primary-green); border-bottom:2px solid var(--color-primary-green); }
+}
+
+/* Keep hamburger visible on tablet range and hide desktop nav */
+@media (min-width:768px) and (max-width:1024px){
+	.menu-toggle{ display:block; }
+	.nav-desktop{ display:none !important; }
+}
+
+/* Footer styles (mobile first, with desktop adjustments) */
+.footer {
+	background-color: white;
+	padding: 30px 20px;
+	border-top: 1px solid #eee;
+	display: grid;
+	grid-template-columns: repeat(2,1fr);
+	gap: 20px;
+	text-align: center;
+}
+.footer-group, .footer-contact { margin-bottom:15px; }
+.footer-group h3, .footer-contact h3 { font-size:1.1em; color:var(--color-primary-green); margin-bottom:10px; }
+.footer a{ text-decoration:none; color:var(--color-text-light); display:block; padding:3px 0; }
+/* remove default list bullets and spacing for footer lists */
+.footer ul,
+.footer li {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.footer-contact p{ font-size:0.9em; margin-bottom:5px; }
+.social-icons { display:flex; gap:15px; }
+.social-icons a { display:flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; background:#eee; color:#333; transition:0.3s; }
+.copyright { grid-column: 1 / 3; font-size:0.8em; color:var(--color-text-light); padding-top:20px; border-top:1px solid #eee; }
+
+@media (min-width: 768px) {
+	.footer { grid-template-columns: 100px repeat(3,1fr) 2fr; padding:40px 5%; position:relative; text-align:left; }
+	.footer-contact { text-align:right; justify-self:end; position:absolute; right:20px; top:40px; width:auto; }
+	.copyright { grid-column: 1 / 6; text-align:center; }
+}
+
+@media (max-width:1024px){ .footer-group:first-of-type{ display:none !important; } }
+
+/* End of navbar+footer copied rules */
+
+/* search*/
+/* Page Background Setup - Mobile First */
+.page-lost {
+    /* Sets the pinkish side background gradient for the Lost page */
+    background: linear-gradient(to right, 
+        var(--color-background-fade-start) 60%, /* Assumes var is defined in style1.css */
+        var(--color-background-fade-end) 100% /* Assumes var is defined in style1.css */
+    );
+    min-height: 80vh; /* Ensure the background covers most of the viewport */
+    padding-bottom: 30px; /* Add padding above the footer */
+}
+
+/* Ensure hero (if present) takes ~80% of the viewport while respecting the fixed header */
+.hero {
+    min-height: calc(80vh - var(--header-height));
+    height: calc(80vh - var(--header-height));
+    padding-top: calc(var(--header-height) / 2);
+}
+
+/* Page Title Styling */
+.page-title {
+    font-size: 2.5em;
+    padding: 30px 20px 15px; /* Top, horizontal, bottom spacing */
+    text-align: left; /* Default alignment for mobile */
+    font-family: var(--font-heading);
+}
+
+.lost-title {
+    color: var(--color-lost-red); /* Assumes var is defined in style1.css */
+}
+
+/* Search Bar & Report Button - Mobile (Vertical/Stacked Layout if needed, but horizontal works better here) */
+.search-bar {
+    display: flex;
+    gap: 10px;
+    padding: 0 20px 30px; /* Adjust vertical spacing */
+    max-width: 900px;
+    margin: 0 auto;
+    align-items: stretch; /* Ensures input and button match height */
+}
+
+.search-bar input {
+    flex-grow: 1; /* Takes up most available space */
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1em;
+    outline: none; /* Remove default focus outline */
+    transition: border-color 0.3s;
+}
+
+.search-bar input:focus {
+    border-color: var(--color-lost-red); /* Highlight focus with Lost color */
+}
+
+.btn-report-lost {
+    padding: 10px 20px;
+    font-weight: bold;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    background-color: var(--color-lost-red);
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.btn-report-lost:hover {
+    background-color: #488a36; /* Slightly darker red on hover */
+}
+
+/* Tablet and Desktop Responsiveness */
+@media (min-width: 768px) {
+    .page-title {
+        text-align: center; /* Center title on larger screens */
+        padding: 50px 20px 30px;
+    }
+    
+    .search-bar {
+        padding: 0 5% 40px; /* Increase horizontal padding slightly */
+    }
+}
+/* cards*/
+/* ITEMS GRID & CARD STYLING (MOBILE FIRST) */
+
+/* Grid Layout: Stacking on Mobile */
+.items-grid {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr; /* Single column on small screens */
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Card Container Styles */
+.item-card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    height: 100%; 
+    display: flex; 
+    flex-direction: column; /* Stacks header, image, details vertically */
+    transition: transform 0.2s; /* Hover effect transition */
+}
+
+/* Optional Hover Effect */
+.item-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Item Header */
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9em;
+    color: #888;
+    margin-bottom: 10px;
+}
+
+/* Avatar/Initials Styling */
+.item-name {
+    background-color: #5d5d9c; /* Purple color */
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-right: 10px;
+    order: -1; /* Place avatar first */
+}
+
+.item-header span:nth-child(2) { /* Targeting the 'Item Name' text */
+    flex-grow: 1;
+    color: var(--color-text-dark); 
+    font-weight: bold;
+    font-size: 1em;
+}
+
+.item-date {
+    font-size: 0.85em;
+    color: #888;
+}
+
+.item-menu {
+    font-size: 1.5em;
+    line-height: 0;
+    cursor: pointer;
+    color: #888;
+    margin-left: 10px;
+}
+
+/* Image Placeholder Area with Shapes */
+.item-image-placeholder {
+    height: 150px;
+    background-color: #E0E0E0; 
+    border-radius: 5px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    position: relative; 
+    overflow: hidden; 
+    padding: 0 10px; 
+    flex-shrink: 0; 
+}
+
+/* Arrows inside the image placeholder */
+.arrow {
+    font-size: 1.8em;
+    color: #616161; 
+    cursor: pointer;
+    z-index: 2; 
+    user-select: none;
+}
+
+/* Individual Shapes (using absolute positioning within the placeholder) */
+.shape {
+    background-color: #9E9E9E; 
+    position: absolute; 
+}
+
+.shape.triangle {
+    width: 0;
+    height: 0;
+    border-left: 25px solid transparent;
+    border-right: 25px solid transparent;
+    border-bottom: 40px solid #9E9E9E; 
+    top: 30%; 
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: -20px;
+}
+
+.shape.square {
+    width: 35px;
+    height: 35px;
+    top: 65%;
+    left: 35%;
+    transform: translate(-50%, -50%);
+}
+
+.shape.circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    top: 65%;
+    left: 65%;
+    transform: translate(-50%, -50%);
+}
+
+/* Item Details */
+.item-details {
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+}
+
+.item-details .item-title {
+    font-size: 1.1em;
+    color: var(--color-text-dark);
+    margin: 5px 0 0; 
+    font-weight: bold; 
+}
+
+.item-details .item-location {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.item-details .item-description {
+    font-size: 0.8em;
+    color: #777;
+    margin-bottom: 15px;
+    flex-grow: 1; /* Pushes contact button to bottom */
+}
+
+/* Contact Button */
+.btn-contact {
+    padding: 8px 20px;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    background-color: #5d5d9c; 
+    align-self: flex-end; 
+    margin-left: auto; 
+    width: auto; 
+    transition: background-color 0.2s;
+}
+
+.btn-contact:hover {
+    background-color: #4a4a7c;
+}
+
+
+/* TABLET & DESKTOP RESPONSIVENESS (Horizontal Rows) */
+@media (min-width: 768px) {
+    /* For tablets, show 2 or 3 items per row */
+    .items-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns for tablets */
+        padding: 20px 3%;
+        gap: 25px;
+    }
+}
+
+@media (min-width: 1024px) {
+    /* For large desktops, show 4 items per row */
+    .items-grid {
+        grid-template-columns: repeat(4, 1fr); 
+        padding: 20px 5%;
+        max-width: 1400px;
+    }
+}
